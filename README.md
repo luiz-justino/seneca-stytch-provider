@@ -7,42 +7,29 @@
 [![build](https://github.com/senecajs/seneca-stytch-provider/actions/workflows/build.yml/badge.svg)](https://github.com/senecajs/seneca-stytch-provider/actions/workflows/build.yml)
 [![Coverage Status](https://coveralls.io/repos/github/senecajs/seneca-stytch-provider/badge.svg?branch=main)](https://coveralls.io/github/senecajs/seneca-stytch-provider?branch=main)
 [![Known Vulnerabilities](https://snyk.io/test/github/senecajs/seneca-stytch-provider/badge.svg)](https://snyk.io/test/github/senecajs/seneca-stytch-provider)
-[![Maintainability](https://api.codeclimate.com/v1/badges/f76e83896b731bb5d609/maintainability)](https://codeclimate.com/github/senecajs/seneca-stytch-provider/maintainability)
 
 | ![Voxgig](https://www.voxgig.com/res/img/vgt01r.png) | This open source module is sponsored and supported by [Voxgig](https://www.voxgig.com). |
 |---|---|
 
+Provides access to the [Stytch](https://stytch.com/) API using the Seneca *provider* convention. Stytch API entities are represented as Seneca entities so that they can be accessed using the Seneca entity API and messages.
 
-Provides access to the Stytch API using the Seneca *provider*
-convention. Stytch API entities are represented as Seneca entities so
-that they can be accessed using the Seneca entity API and messages.
-See [seneca-entity](https://github.com/senecajs/seneca-entity) and the [Seneca Data
-Entities
-Tutorial](https://senecajs.org/docs/tutorials/understanding-data-entities.html) for more details on the Seneca entity API.
-NOTE: underlying third party SDK needs to be replaced as out of date and has a security issue.
-
+See [seneca-entity](https://github.com/senecajs/seneca-entity) and the [Seneca Data Entities Tutorial](https://senecajs.org/docs/tutorials/understanding-data-entities.html) for more details on the Seneca entity API.
 
 ## Install
 
 ```sh
-$ npm install @seneca/stytch-provider @seneca/env seneca-entity @seneca/provider seneca-promisify
+npm install @seneca/stytch-provider @seneca/env seneca-entity @seneca/provider seneca-promisify
 ```
-
-
-
-<!--START:options-->
 
 ## Quick Example
 
 ```js
-
 // Setup - get the key value (<SECRET>) separately from a vault or
 // environment variable.
 const seneca = Seneca({ legacy: false })
-  .test() // sets up the Seneca instance for testing: easier to read layout
+  .test()
   .use('promisify')
   .use('entity')
-  // Get API keys using the seneca-env plugin
   .use('env', {
     var: {
       $STYTCH_PROJECTID: String,
@@ -59,19 +46,38 @@ const seneca = Seneca({ legacy: false })
       }
     }
   })
-  // load up the 'provider/stytch/user' entity
   .use('stytch-provider')
-  // it is recommended that you get seneca instance 'ready' before moving on 
-  await seneca.ready()
+
+await seneca.ready()
 ```
 
 ## More Examples
 
 See [test/](test/) for more usage examples.
 
+## How-to
+
+### How to get API credentials
+
+1. Create a [Stytch account](https://stytch.com/dashboard)
+2. Go to **API Keys** in your project dashboard
+3. Copy your **Project ID** and **Secret** 
+4. Store them securely in environment variables:
+
+```sh
+export STYTCH_PROJECTID=project-live-...
+export STYTCH_SECRET=secret-live-...
+```
+
+### How to run tests
+
+```sh
+npm run test
+```
+
 ## Motivation
 
-A [Seneca.js](http://senecajs.org) plugin.
+Provides access to the Stytch authentication API so that user and session data can be queried using the standard Seneca entity API, without writing bespoke Stytch client code.
 
 ## Support
 
@@ -87,83 +93,57 @@ If you're using this module and need help, you can:
 
 *None.*
 
-
-<!--END:options-->
-
-<!--START:action-list-->
-
 ### Action Patterns
 
-* ["role":"entity","base":"stytch","cmd":"list","name":"session","zone":"provider"](#-roleentitybasestytchcmdlistnamesessionzoneprovider-)
-* ["role":"entity","base":"stytch","cmd":"list","name":"user","zone":"provider"](#-roleentitybasestytchcmdlistnameuserzoneprovider-)
-* ["role":"entity","base":"stytch","cmd":"load","name":"user","zone":"provider"](#-roleentitybasestytchcmdloadnameuserzoneprovider-)
-* ["role":"entity","base":"stytch","cmd":"remove","name":"user","zone":"provider"](#-roleentitybasestytchcmdremovenameuserzoneprovider-)
-* ["role":"entity","base":"stytch","cmd":"save","name":"user","zone":"provider"](#-roleentitybasestytchcmdsavenameuserzoneprovider-)
-* ["sys":"provider","get":"info","provider":"stytch"](#-sysprovidergetinfoproviderstytch-)
-
-
-<!--END:action-list-->
-
-<!--START:action-desc-->
+* [`"role":"entity","base":"stytch","cmd":"list","name":"session","zone":"provider"`](#-roleentitybasestytchcmdlistnamesessionzoneprovider-)
+* [`"role":"entity","base":"stytch","cmd":"list","name":"user","zone":"provider"`](#-roleentitybasestytchcmdlistnameuserzoneprovider-)
+* [`"role":"entity","base":"stytch","cmd":"load","name":"user","zone":"provider"`](#-roleentitybasestytchcmdloadnameuserzoneprovider-)
+* [`"role":"entity","base":"stytch","cmd":"remove","name":"user","zone":"provider"`](#-roleentitybasestytchcmdremovenameuserzoneprovider-)
+* [`"role":"entity","base":"stytch","cmd":"save","name":"user","zone":"provider"`](#-roleentitybasestytchcmdsavenameuserzoneprovider-)
+* [`"sys":"provider","get":"info","provider":"stytch"`](#-sysprovidergetinfoproviderstytch-)
 
 ### Action Descriptions
 
-### &laquo; `"role":"entity","base":"stytch","cmd":"list","name":"session","zone":"provider"` &raquo;
+#### &laquo; `"role":"entity","base":"stytch","cmd":"list","name":"session","zone":"provider"` &raquo;
 
-No description provided.
-
-
+List active Stytch sessions.
 
 ----------
-### &laquo; `"role":"entity","base":"stytch","cmd":"list","name":"user","zone":"provider"` &raquo;
 
-List Stytch data into an entity
+#### &laquo; `"role":"entity","base":"stytch","cmd":"list","name":"user","zone":"provider"` &raquo;
 
-
-
-----------
-### &laquo; `"role":"entity","base":"stytch","cmd":"load","name":"user","zone":"provider"` &raquo;
-
-Load Stytch data into an entity
-
-
+List Stytch users.
 
 ----------
-### &laquo; `"role":"entity","base":"stytch","cmd":"remove","name":"user","zone":"provider"` &raquo;
 
-Remove Stytch data from an entity
+#### &laquo; `"role":"entity","base":"stytch","cmd":"load","name":"user","zone":"provider"` &raquo;
 
-
-
-----------
-### &laquo; `"role":"entity","base":"stytch","cmd":"save","name":"user","zone":"provider"` &raquo;
-
-Update/Save Stytch data into an entity
-
-
+Load a Stytch user by ID.
 
 ----------
-### &laquo; `"sys":"provider","get":"info","provider":"stytch"` &raquo;
+
+#### &laquo; `"role":"entity","base":"stytch","cmd":"remove","name":"user","zone":"provider"` &raquo;
+
+Remove a Stytch user.
+
+----------
+
+#### &laquo; `"role":"entity","base":"stytch","cmd":"save","name":"user","zone":"provider"` &raquo;
+
+Update or save a Stytch user.
+
+----------
+
+#### &laquo; `"sys":"provider","get":"info","provider":"stytch"` &raquo;
 
 Get information about the Stytch SDK.
 
-
-
 ----------
-
-
-<!--END:action-desc-->
 
 ## Contributing
 
 The [Senecajs org](https://github.com/senecajs/) encourages open participation. If you feel you can help in any way, be it with documentation, examples, extra testing, or new features please get in touch.
 
-### Running tests
-
-```sh
-npm run test
-```
-
 ## Background
 
-Part of the [Senecajs org](https://github.com/senecajs/).
+Part of the [Senecajs org](https://github.com/senecajs/). Uses the [Stytch](https://stytch.com/) authentication API.
